@@ -1,0 +1,51 @@
+{
+  "projects": [
+    {
+      "slug": "playtrace",
+      "title": "Playtrace",
+      "description": "A gaming statistics dashboard that connects to Steam API data to display hours played across multiple games, achievement progress, and game library information.",
+      "index": "01",
+      "tagline": "CONNECTED STEAM DATA",
+      "categories": ["web development", "data visualization"],
+      "stack": ["HTML5", "CSS Grid", "JavaScript", "Node.js", "SQLite"],
+      "role": "Designer & developer",
+      "year": "2025",
+      "cover": "assets/deadlock-hero.jpg",
+      "images": ["assets/steam-naraka-cover.jpg", "assets/steam-deadlock-cover.jpg"],
+      "featured": true,
+      "tags": "WEB DEVELOPMENT · CSS GRID · DESIGN SYSTEM",
+      "liveUrl": "#playtrace-overview",
+      "codeUrl": "https://github.com/tyrenbloom/tyrenbloom-portfolio"
+    },
+    {
+      "slug": "ritual",
+      "title": "Ritual",
+      "description": "A personal habit and study tracker for daily check-ins, streaks, calendar heatmaps, and weekly progress reviews.",
+      "index": "02",
+      "tagline": "A QUIET PLACE TO KEEP PROMISES",
+      "categories": ["full-stack", "productivity"],
+      "stack": ["HTML5", "CSS", "JavaScript", "LocalStorage"],
+      "role": "Product designer & developer",
+      "year": "2026",
+      "cover": "assets/ritual-dashboard.png",
+      "images": ["assets/ritual-dashboard.png"],
+      "featured": true,
+      "tags": "FULL-STACK · NODE.JS · SQLITE",
+      "liveUrl": "https://tyrenbloom-portfolio.onrender.com/ritual",
+      "codeUrl": "https://github.com/tyrenbloom/tyrenbloom-portfolio"
+    }
+  ],
+  "education": [
+    {
+      "institution": "STI College San Jose del Monte",
+      "degree": "Bachelor of Science in Computer Science",
+      "period": "2023 to 2027"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Java Fundamentals Training",
+      "issuer": "Completed June 2024"
+    }
+  ]
+}

@@ -13,18 +13,20 @@ test('portfolio integrates the completed HTML structure', () => {
   assert.match(html, /href="\/portfolio\/public\/css\/styles\.css"/);
   assert.match(html, /src="\/portfolio\/public\/js\/gsap-globals\.js"/);
   assert.match(html, /src="\/portfolio\/public\/js\/app\.js"/);
+  assert.match(html, /src="\/portfolio\/public\/router\.js"/);
   assert.equal((html.match(/<footer\b/g) || []).length, 1);
   assert.match(html, /<a class="skip-link"/);
 });
 
 test('portfolio exposes project data and runtime bundles', () => {
   const projectData = JSON.parse(
-    fs.readFileSync(path.join(root, 'portfolio', 'portfolio', 'src', 'data', 'projects.json'), 'utf8')
+    fs.readFileSync(path.join(root, 'server', 'data', 'portfolio-projects.json'), 'utf8')
   );
 
   assert.equal(projectData.projects.length, 2);
   assert.deepEqual(projectData.projects.map((project) => project.slug), ['playtrace', 'ritual']);
-  assert.ok(fs.existsSync(path.join(root, 'portfolio', 'public', 'css', 'styles.css')));
-  assert.ok(fs.existsSync(path.join(root, 'portfolio', 'public', 'js', 'gsap-globals.js')));
-  assert.ok(fs.existsSync(path.join(root, 'portfolio', 'public', 'js', 'app.js')));
+  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'css', 'styles.css')));
+  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'js', 'gsap-globals.js')));
+  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'js', 'app.js')));
+  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'router.js')));
 });
