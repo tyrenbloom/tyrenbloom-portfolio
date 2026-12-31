@@ -1,0 +1,42 @@
+---
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Resume', href: '#resume' },
+  { label: 'Contact', href: '#contact' }
+];
+const basePath = Astro.url.pathname === '/' ? '' : '/';
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Tyrone Schofield home">TS<span>.</span></a>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    aria-controls="site-nav"
+    data-menu-toggle
+  >
+    <span></span><span></span>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-site-nav>
+    {links.map((link) => <a class="nav-link" href={`${basePath}${link.href}`}>{link.label}</a>)}
+  </nav>
+  <div class="header-socials">
+    <a
+      href="https://www.linkedin.com/in/tyrone-jash-schofield-019210439/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="LinkedIn (opens in a new tab)"
+    >LinkedIn</a>
+    <a
+      href="https://github.com/tyrenbloom/tyrenbloom-portfolio"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub (opens in a new tab)"
+    >GitHub</a>
+  </div>
+</header>

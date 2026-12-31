@@ -1,0 +1,40 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  education: Array<{ institution: string; degree: string; period: string }>;
+  certifications: Array<{ name: string; issuer: string }>;
+}
+
+const { education, certifications } = Astro.props;
+---
+
+<section class="content-section page-width" id="education" aria-labelledby="education-title" data-reveal>
+  <SectionHeading number="03" title="Education & certification" />
+  <div class="credentials-grid">
+    <div>
+      <h3 class="eyebrow-heading">Education</h3>
+      {education.map((item) => (
+        <article class="credential">
+          <span class="credential__period">{item.period}</span>
+          <div>
+            <h4>{item.degree}</h4>
+            <p>{item.institution}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div>
+      <h3 class="eyebrow-heading">Certification</h3>
+      {certifications.map((item) => (
+        <article class="credential">
+          <span class="credential__period">{item.issuer.replace('Completed ', '')}</span>
+          <div>
+            <h4>{item.name}</h4>
+            <p>{item.issuer}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

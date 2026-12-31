@@ -1,11 +1,7 @@
 {
   "version": 2,
-  "rewrites": [
-    {
-      "source": "/projects/:slug",
-      "destination": "/index.html"
-    }
-  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/ritual",

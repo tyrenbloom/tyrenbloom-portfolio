@@ -6,27 +6,27 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 
 test('portfolio integrates the completed HTML structure', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'src', 'pages', 'index.astro'), 'utf8');
 
-  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<BaseLayout>/);
   assert.match(html, /<main id="main">/);
-  assert.match(html, /href="\/portfolio\/public\/css\/styles\.css"/);
-  assert.match(html, /src="\/portfolio\/public\/js\/gsap-globals\.js"/);
-  assert.match(html, /src="\/portfolio\/public\/js\/app\.js"/);
-  assert.match(html, /src="\/portfolio\/public\/router\.js"/);
-  assert.equal((html.match(/<footer\b/g) || []).length, 1);
-  assert.match(html, /<a class="skip-link"/);
+  assert.match(html, /<ProjectGrid projects=/);
+  assert.match(html, /<ResumeSection \/>/);
+  assert.match(html, /<ContactSection \/>/);
+  const layout = fs.readFileSync(path.join(root, 'src', 'layouts', 'BaseLayout.astro'), 'utf8');
+  assert.match(layout, /<SiteHeader \/>/);
+  assert.match(layout, /<SiteFooter \/>/);
+  assert.doesNotMatch(html, /Playtrace Gaming Statistics|playtrace-overview|playtrace-library|Résumé|résumé/);
 });
 
-test('portfolio exposes project data and runtime bundles', () => {
+test('portfolio exposes project data and static project routes', () => {
   const projectData = JSON.parse(
-    fs.readFileSync(path.join(root, 'server', 'data', 'portfolio-projects.json'), 'utf8')
+    fs.readFileSync(path.join(root, 'src', 'data', 'projects.json'), 'utf8')
   );
 
   assert.equal(projectData.projects.length, 2);
   assert.deepEqual(projectData.projects.map((project) => project.slug), ['playtrace', 'ritual']);
-  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'css', 'styles.css')));
-  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'js', 'gsap-globals.js')));
-  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'js', 'app.js')));
-  assert.ok(fs.existsSync(path.join(root, 'public', 'portfolio', 'router.js')));
+  assert.equal(projectData.projects[0].liveUrl, '/showcase/playtrace.html');
+  assert.ok(fs.existsSync(path.join(root, 'src', 'pages', 'projects', '[slug].astro')));
+  assert.ok(fs.existsSync(path.join(root, 'src', 'components', 'ProjectCard.astro')));
 });

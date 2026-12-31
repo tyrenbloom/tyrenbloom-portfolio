@@ -2,13 +2,22 @@
   "name": "habit-study-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "A focused habit and study tracker.",
+  "description": "Personal portfolio and habit-study tracker.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "start": "node server/index.js",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "npm run build && node server/index.js",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
+    "astro": "^7.5.5",
     "better-sqlite3": "^12.4.6",
-    "express": "^4.21.2"
+    "cookie": "^2.0.2",
+    "express": "^4.21.2",
+    "gsap": "^3.15.1"
   }
 }

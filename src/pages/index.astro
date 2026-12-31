@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import EducationSection from '../components/EducationSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ResumeSection from '../components/ResumeSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import portfolio from '../data/projects.json';
+
+const featuredProjects = portfolio.projects.filter((project) => project.featured);
+---
+
+<BaseLayout>
+  <main id="main">
+    <Hero />
+    <section class="about-section page-width content-section" id="about" aria-labelledby="about-title" data-reveal>
+      <SectionHeading number="01" title="A little about me" />
+      <div class="about-grid">
+        <h2 id="about-title">Curious by nature.<br /><span>Thoughtful by design.</span></h2>
+        <p>
+          I turn what I learn in class into projects I can build and share, from interface details to the
+          structure behind them. I’m focused on making software easier to understand and use while growing
+          through real development work.
+        </p>
+      </div>
+      <div class="quick-facts" aria-label="Quick facts">
+        <div><span>Based in</span><strong>Marilao, Bulacan</strong></div>
+        <div><span>Studying</span><strong>Computer Science</strong></div>
+        <div><span>Focus</span><strong>Full-stack development</strong></div>
+      </div>
+    </section>
+
+    <section class="content-section page-width projects-section" id="projects" aria-labelledby="projects-title">
+      <div data-reveal>
+        <SectionHeading number="02" title="Selected projects" aside="A few things I’ve been building" />
+      </div>
+      <ProjectGrid projects={featuredProjects} />
+    </section>
+
+    <EducationSection education={portfolio.education} certifications={portfolio.certifications} />
+    <SkillsSection />
+    <ResumeSection />
+    <ContactSection />
+  </main>
+</BaseLayout>

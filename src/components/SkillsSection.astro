@@ -1,0 +1,27 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const groups = [
+  { label: 'A / CODE', title: 'Programming', items: 'C# · Java · Python · JavaScript · HTML · CSS' },
+  { label: 'B / DATA', title: 'Database', items: 'SQL · Basic database design and management' },
+  { label: 'C / TOOLS', title: 'Software & tools', items: 'Visual Studio · Microsoft Office · Figma · Git · GitHub' },
+  {
+    label: 'D / PRACTICE',
+    title: 'Technical',
+    items: 'System analysis · Web development · UI design · Windows and hardware troubleshooting · Basic cybersecurity concepts · Video editing'
+  }
+];
+---
+
+<section class="content-section page-width" id="skills" aria-labelledby="skills-title">
+  <SectionHeading number="04" title="Skills & tools" />
+  <div class="skills-grid">
+    {groups.map((group, index) => (
+      <article class="skill-card" data-reveal style={`--card-order: ${index}`}>
+        <span class="skill-card__label">{group.label}</span>
+        <h3>{group.title}</h3>
+        <p>{group.items}</p>
+      </article>
+    ))}
+  </div>
+</section>

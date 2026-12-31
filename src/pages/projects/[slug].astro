@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import portfolio from '../../data/projects.json';
+
+export function getStaticPaths() {
+  return portfolio.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} | Tyrone Schofield`}
+  description={project.description}
+>
+  <main id="main">
+    <ProjectDetail project={project} />
+  </main>
+</BaseLayout>

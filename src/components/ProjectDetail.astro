@@ -1,0 +1,60 @@
+---
+interface Project {
+  slug: string;
+  title: string;
+  description: string;
+  tagline: string;
+  stack: string[];
+  year: string;
+  role: string;
+  cover: string;
+  images: string[];
+  liveUrl: string;
+  codeUrl: string;
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const externalLive = project.liveUrl.startsWith('http');
+---
+
+<article class="project-detail page-width">
+  <a class="back-link" href="/#projects">← All projects</a>
+  <header class="project-detail__header">
+    <p class="eyebrow">{project.tagline}</p>
+    <h1>{project.title}</h1>
+    <p class="project-detail__description">{project.description}</p>
+    <div class="project-detail__actions">
+      <a
+        class="button button-primary"
+        href={project.liveUrl}
+        target={externalLive ? '_blank' : undefined}
+        rel={externalLive ? 'noopener noreferrer' : undefined}
+      >Visit project <span aria-hidden="true">↗</span></a>
+      <a class="button button-secondary" href={project.codeUrl} target="_blank" rel="noopener noreferrer">
+        View source <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <figure class="project-detail__cover">
+    <img src={project.cover} alt={`${project.title} interface preview`} fetchpriority="high" />
+  </figure>
+
+  <dl class="project-meta">
+    <div><dt>Role</dt><dd>{project.role}</dd></div>
+    <div><dt>Year</dt><dd>{project.year}</dd></div>
+    <div><dt>Stack</dt><dd>{project.stack.join(' · ')}</dd></div>
+  </dl>
+
+  <section class="project-gallery" aria-label={`${project.title} screenshots`}>
+    {project.images.map((image, index) => (
+      <figure>
+        <img src={image} alt={`${project.title} screenshot ${index + 1}`} loading="lazy" />
+      </figure>
+    ))}
+  </section>
+</article>

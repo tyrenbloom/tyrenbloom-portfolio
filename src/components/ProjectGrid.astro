@@ -1,0 +1,25 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: Array<{
+    slug: string;
+    title: string;
+    description: string;
+    index: string;
+    tagline: string;
+    stack: string[];
+    year: string;
+    role: string;
+    cover: string;
+    liveUrl: string;
+    codeUrl: string;
+  }>;
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="project-grid">
+  {projects.map((project) => <ProjectCard project={project} />)}
+</div>

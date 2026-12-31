@@ -1,4 +1,20 @@
-# Ritual
+# Tyrone Schofield Portfolio & Ritual
+
+This repository contains a static Astro portfolio and Ritual, a personal habit and study tracker.
+
+## Portfolio
+
+The portfolio is built with Astro and outputs static pages. Project entries and project detail pages are generated from `src/data/projects.json`; static portfolio assets live in `site-public/` so they remain separate from Ritual's existing `public/` files.
+
+Start the portfolio development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:4321](http://localhost:4321). Build and preview the static site with `npm run build` and `npm run preview`.
+
+## Ritual
 
 Ritual is a personal habit and study tracker for turning repeatable practice into a visible record. It has a quiet, editorial dashboard for daily check-ins, streaks, a 12-month heatmap, and weekly review stats.
 
@@ -16,7 +32,8 @@ Ritual is a personal habit and study tracker for turning repeatable practice int
 
 ## Stack
 
-- Plain HTML, CSS, and browser JavaScript
+- Astro for the portfolio UI, with GSAP for motion
+- HTML, CSS, and browser JavaScript for the Ritual UI
 - Node.js and Express
 - SQLite through `better-sqlite3`
 - Node's built-in test runner
@@ -28,7 +45,7 @@ npm install
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The schema in `schema.sql` runs automatically on first start.
+`npm start` builds and serves the portfolio and Ritual API through Express at [http://localhost:3000](http://localhost:3000). The schema in `schema.sql` runs automatically on first start.
 
 Environment variables:
 
