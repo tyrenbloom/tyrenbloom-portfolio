@@ -4,26 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06141B">
-  <meta name="description" content="Tyrone Jash N. Schofield | Computer Science student and aspiring full-stack developer based in Bulacan, Philippines.">
+  <meta name="description" content="Explore the portfolio of Tyrone Schofield, a Computer Science student in Bulacan, Philippines building practical web experiences and full-stack projects.">
   <title>Tyrone Schofield | Developer Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306141B'/%3E%3Cpath fill='%2374ffed' d='M8 9h16v3H8zm0 6h11v3H8zm0 6h7v3H8z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/portfolio/public/css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.body || !document.body.classList.contains('app-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 5000);
+  </script>
 
   <!-- GSAP Animation Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="/portfolio/public/js/gsap-globals.js" defer></script>
+  <script src="/portfolio/public/js/app.js" defer></script>
 </head>
 <body>
+  <div class="page-loader" role="status" aria-live="polite">Loading portfolio<span aria-hidden="true">...</span></div>
   <canvas class="antigravity-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" aria-label="Main site header">
     <a class="wordmark" href="#top" aria-label="Tyrone Schofield home">TS<span>.</span></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#about" class="nav-link">About</a>
@@ -35,7 +46,7 @@
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
     <div class="header-side">
-      <div class="header-socials" aria-label="Social profiles">
+      <div class="header-socials">
         <a href="https://www.linkedin.com/in/tyrone-jash-schofield-019210439/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.8v20.4C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.8c0-1-.8-1.8-1.8-1.8z"/></svg>
         </a>
@@ -66,7 +77,7 @@
             <span class="art-card-label">Stack</span>
             <strong>C# · Java · Python · JavaScript · SQL</strong>
             <span class="art-card-label">Current status</span>
-            <strong>Open to junior roles</strong>
+            <strong>Open to junior roles · <span id="current-year">2026</span></strong>
           </div>
         </div>
       </div>
@@ -87,10 +98,10 @@
       </div>
     </section>
 
-    <section class="section page-width" id="about">
+    <section class="section page-width" id="about" aria-labelledby="about-heading">
       <div class="section-heading">
         <span class="section-number">01</span>
-        <h2>About</h2>
+        <h2 id="about-heading">About</h2>
         <span class="section-rule"></span>
       </div>
       <div class="about-grid">
@@ -99,21 +110,21 @@
       </div>
     </section>
 
-    <section class="section page-width showcase-section" id="showcase">
+    <section class="section page-width showcase-section" id="showcase" aria-labelledby="showcase-heading">
       <div class="showcase-heading">
         <span class="showcase-index">02</span>
-        <h2>Showcase projects</h2>
+        <h2 id="showcase-heading">Showcase projects</h2>
         <span class="showcase-rule"></span>
         <span class="showcase-aside">SIDE PROJECTS · EXPERIMENTAL &amp; PERSONAL</span>
       </div>
       <div class="showcase-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="showcase-grid" id="showcase-grid"></div>
+      <div class="showcase-grid" id="showcase-grid" aria-live="polite" aria-busy="true"></div>
     </section>
 
-    <section class="section page-width" id="education">
+    <section class="section page-width" id="education" aria-labelledby="education-heading">
       <div class="section-heading">
         <span class="section-number">03</span>
-        <h2>Education</h2>
+        <h2 id="education-heading">Education</h2>
         <span class="section-rule"></span>
       </div>
       <div class="education-list">
@@ -127,12 +138,12 @@
       </div>
     </section>
 
-    <section class="project-detail page-width" id="project-detail" hidden></section>
+    <section class="project-detail page-width" id="project-detail" aria-label="Project details" hidden></section>
 
-    <section class="section page-width" id="certifications">
+    <section class="section page-width" id="certifications" aria-labelledby="certifications-heading">
       <div class="section-heading">
         <span class="section-number">04</span>
-        <h2>Certifications</h2>
+        <h2 id="certifications-heading">Certifications</h2>
         <span class="section-rule"></span>
       </div>
       <div class="education-list">
@@ -146,10 +157,41 @@
       </div>
     </section>
 
-    <section class="section page-width" id="skills">
+    <!-- Playtrace Project Section -->
+    <section class="section page-width showcase-section" id="playtrace" aria-labelledby="playtrace-heading">
+      <div class="showcase-heading">
+        <span class="showcase-index">04</span>
+        <h2 id="playtrace-heading">Playtrace Gaming Statistics</h2>
+        <span class="showcase-rule"></span>
+        <span class="showcase-aside">SIDE PROJECT · DATA VISUALIZATION</span>
+      </div>
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <div class="showcase-card__visual">
+            <img src="assets/steam-naraka-cover.jpg" alt="Playtrace game list preview" loading="lazy">
+          </div>
+          <div class="showcase-card__details">
+            <span class="showcase-card__kicker">Playing experience</span>
+            <h3>Playtrace</h3>
+            <p class="showcase-card__subtitle">Steam gaming statistics dashboard showing hours played, achievement progress, and game library.</p>
+            <div class="showcase-card__stack">
+              <span>
+                <b>HTML</b> JavaScript <b>Node.js</b> SQLite
+              </span>
+              <span><b>responsive</b></span>
+            </div>
+            <div class="showcase-card__preview">
+              <a href="#playtrace-overview" class="showcase-link">View project<span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-width" id="skills" aria-labelledby="skills-heading">
       <div class="section-heading">
         <span class="section-number">05</span>
-        <h2>Skills & tools</h2>
+        <h2 id="skills-heading">Skills & tools</h2>
         <span class="section-rule"></span>
       </div>
       <div class="skills-grid">
@@ -176,10 +218,10 @@
       </div>
     </section>
 
-    <section class="section page-width resume-section" id="resume">
+    <section class="section page-width resume-section" id="resume" aria-labelledby="resume-heading">
       <div class="section-heading">
         <span class="section-number">06</span>
-        <h2>Résumé</h2>
+        <h2 id="resume-heading">Résumé</h2>
         <span class="section-rule"></span>
       </div>
       <div class="resume-grid">
@@ -208,23 +250,146 @@
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
+    <!-- Playtrace - Overview Section -->
+    <section class="page-width playtrace-overview" id="playtrace-overview" aria-labelledby="playtrace-overview-heading" hidden style="padding-top: 48px;">
+      <header style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <a href="#showcase" class="nav-link" style="font-size: 12px;">&larr; Back to projects</a>
+      </header>
+      <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 32px;">
+        <div style="height: 200px; background: linear-gradient(135deg, rgba(6, 20, 27, 0.7), rgba(50, 70, 90, 0.5)), url('assets/steam-naraka-cover.jpg'); background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 24px;">
+          <h2 id="playtrace-overview-heading" style="font-size: 28px; font-weight: 700; color: var(--white); margin: 0;">Playtrace</h2>
+        </div>
+      </div>
+      <div style="max-width: 720px;">
+        <p style="font-size: 16px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 24px;">
+          Playtrace is a gaming statistics dashboard that connects to Steam API data to display hours played across multiple games, achievement progress, and game library information. Features responsive design with smooth data visualization and real-time updates.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
+          <span class="showcase-card__stack" style="margin: 0; color: var(--muted); font-size: 13px;">
+            <span><b>HTML5</b> <b>JavaScript</b> <b>Node.js</b> <b>Express</b> <b>SQLite</b></span>
+          </span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="https://github.com/tyrenbloom/tyrenbloom-portfolio" target="_blank" rel="noopener noreferrer" class="button button-secondary">GitHub Repo</a>
+        </div>
+      </div>
+      <div style="margin-top: 48px; border-top: 1px solid var(--line); padding-top: 32px;">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 20px;">Features</h3>
+        <div style="display: grid; gap: 16px;">
+          <article style="display: flex; gap: 12px;">
+            <h4 style="min-width: 120px; color: var(--ink-soft); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">Analytics Dashboard</h4>
+            <p style="color: var(--ink-soft);">Real-time gaming statistics with hours played, achievement progress, and game library tracking.</p>
+          </article>
+          <article style="display: flex; gap: 12px;">
+            <h4 style="min-width: 120px; color: var(--ink-soft); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">Responsive Design</h4>
+            <p style="color: var(--ink-soft);">Mobile-friendly interface with adaptive layouts for various screen sizes and devices.</p>
+          </article>
+          <article style="display: flex; gap: 12px;">
+            <h4 style="min-width: 120px; color: var(--ink-soft); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">Data Persistence</h4>
+            <p style="color: var(--ink-soft);">SQLite database integration for storing and querying game statistics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playtrace - Library Section -->
+    <section class="page-width playtrace-library" id="playtrace-library" aria-labelledby="playtrace-library-heading" hidden style="padding-top: 48px; scroll-margin-top: 80px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <a href="#playtrace-overview" class="nav-link" style="font-size: 12px;">&larr; Back to overview</a>
+      </div>
+      <header style="margin-bottom: 32px;">
+        <p class="eyebrow" style="color: var(--muted); font-size: 12px; margin-bottom: 8px;">LIBRARY</p>
+        <h2 id="playtrace-library-heading" style="font-size: 32px; font-weight: 700; margin: 0;">2 GAMES</h2>
+        <p style="color: var(--ink-soft);">4,874.8 Hours / 39 of 40 Achievements</p>
+      </header>
+      <div class="showcase-grid" id="library-grid" style="margin-top: 24px; display: grid; gap: 24px;">
+        <!-- NARAKA: BLADEPOINT -->
+        <a href="#playtrace-gamedetails?game=naraka" class="showcase-card" style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; text-decoration: none; transition: border-color 180ms ease;">
+          <div style="display: flex; gap: 24px; align-items: center;">
+            <img src="assets/steam-naraka-cover.jpg" alt="NARAKA: BLADEPOINT" style="width: 120px; height: 68px; object-fit: cover; border-radius: 8px; background: var(--line);">
+            <div style="flex: 1;">
+              <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">NARAKA: BLADEPOINT</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <span style="background: rgba(116, 255, 237, 0.15); color: var(--aqua); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">97.5% Complete</span>
+                <span style="color: var(--ink-soft); font-size: 14px;">4,140.5 Hours</span>
+              </div>
+            </div>
+          </div>
+        </a>
+        <!-- Deadlock -->
+        <a href="#playtrace-gamedetails?game=deadlock" class="showcase-card" style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; text-decoration: none; transition: border-color 180ms ease;">
+          <div style="display: flex; gap: 24px; align-items: center;">
+            <img src="assets/steam-deadlock-cover.jpg" alt="Deadlock" style="width: 120px; height: 68px; object-fit: cover; border-radius: 8px; background: var(--line);">
+            <div style="flex: 1;">
+              <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">Deadlock</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <span style="background: rgba(155, 171, 171, 0.15); color: var(--muted); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">Achievement data unavailable</span>
+                <span style="color: var(--ink-soft); font-size: 14px;">734.3 Hours</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Playtrace - Achievements Section -->
+    <section class="page-width playtrace-achievements" id="playtrace-achievements" aria-labelledby="achievements-heading" hidden style="padding-top: 48px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <a href="#playtrace-overview" class="nav-link" style="font-size: 12px;">&larr; Back to overview</a>
+      </div>
+      <section aria-labelledby="achievements-heading">
+        <h1 id="achievements-heading" class="achievements__header" style="margin: 0 0 24px;">
+          <span style="color: var(--aqua); font-size: 48px; font-weight: 700;">39</span>
+          <span style="color: var(--ink-soft); font-size: 32px;">OF</span>
+          <span style="color: var(--ink); font-size: 48px; font-weight: 700;">40</span>
+          <span style="color: var(--aqua); font-size: 48px; font-weight: 700;">97.5% UNLOCKED</span>
+        </h1>
+        <progress max="40" value="39" style="width: 100%; height: 12px; color: var(--aqua); margin-bottom: 24px;"></progress>
+      </section>
+      <div class="showcase-grid" style="margin-top: 32px;">
+        <article class="achievement-list__item achievement-list__item--complete" style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span class="achievement-list__progress">39 of 40 unlocked</span>
+            <a href="https://steamcommunity.com/profiles/76561198334430826/achievements/1203220" target="_blank" rel="noopener noreferrer" style="color: var(--aqua); font-size: 13px; font-weight: 600; text-decoration: none;">View on Steam &rarr;</a>
+          </div>
+          <h3 style="font-size: 18px; font-weight: 600; margin: 0;">NARAKA: BLADEPOINT</h3>
+          <p style="color: var(--ink-soft); font-size: 14px; margin-top: 8px;">Most played with 4,140.5 hours</p>
+        </article>
+        <article class="achievement-list__item achievement-list__item--unknown" style="background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 24px;">
+          <span class="achievement-list__progress">Not available</span>
+          <h3 style="font-size: 18px; font-weight: 600; margin: 8px 0;">Deadlock</h3>
+          <p style="color: var(--ink-soft); font-size: 14px;">Achievement data unavailable</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Playtrace - Game Details Section -->
+    <section class="page-width playtrace-gamedetails" id="playtrace-gamedetails" aria-labelledby="game-details-heading" hidden style="padding-top: 48px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <a href="#playtrace-overview" class="nav-link" style="font-size: 12px;">&larr; Back to overview</a>
+      </div>
+      <h2 id="game-details-heading" style="font-size: 28px; font-weight: 700; margin-bottom: 24px;">Game Details</h2>
+      <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 32px;">
+        <p style="color: var(--ink-soft);">Detailed achievement breakdown and game statistics would appear here.</p>
+      </div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="contact-inner page-width">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Get in touch</p>
-          <h2>Have an opportunity?<br><span>Let’s talk.</span></h2>
+          <h2 id="contact-heading">Have an opportunity?<br><span>Let’s talk.</span></h2>
           <p class="contact-copy">For internship opportunities or project inquiries, feel free to reach out.</p>
         </div>
         <div class="contact-side">
-        <div class="contact-actions">
-          <a class="contact-email" href="mailto:asheld113@gmail.com" data-email="asheld113@gmail.com">asheld113@gmail.com</a>
-          <button class="copy-btn" type="button" aria-label="Copy email">Copy email</button>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:asheld113@gmail.com" data-email="asheld113@gmail.com">asheld113@gmail.com</a>
+            <button class="copy-btn" type="button" aria-label="Copy email">Copy email</button>
+          </div>
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/tyrone-jash-schofield-019210439/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+            <a href="https://github.com/tyrenbloom/tyrenbloom-portfolio" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+          </div>
         </div>
-        <div class="contact-socials">
-          <a href="https://www.linkedin.com/in/tyrone-jash-schofield-019210439/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-          <a href="https://github.com/tyrenbloom/tyrenbloom-portfolio" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-        </div>
-      </div>
       </div>
     </section>
   </main>
@@ -242,6 +407,7 @@
     <a href="#top" class="back-to-top">Back to top</a>
   </footer>
 
+  <script src="/router.js" defer></script>
   <script src="script.js" defer></script>
   <script src="antigravity.js" defer></script>
 </body>

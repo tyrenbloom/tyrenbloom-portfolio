@@ -15,6 +15,14 @@ app.use('/css', express.static(path.join(portfolioRoot, 'css')));
 app.use('/js', express.static(path.join(portfolioRoot, 'js')));
 app.use('/pages', express.static(path.join(portfolioRoot, 'pages')));
 app.use('/showcase', express.static(path.join(portfolioRoot, 'showcase')));
+app.use('/public', express.static(path.join(portfolioRoot, 'public')));
+app.use('/portfolio/public', express.static(path.join(portfolioRoot, 'portfolio', 'public')));
+app.use('/portfolio/assets', express.static(path.join(portfolioRoot, 'portfolio', 'assets')));
+app.use('/portfolio/src', express.static(path.join(portfolioRoot, 'portfolio', 'portfolio', 'src')));
+app.get('/portfolio/src/data/projects.json', (req, res) => {
+  res.sendFile(path.join(portfolioRoot, 'portfolio', 'portfolio', 'src', 'data', 'projects.json'));
+});
+app.get('/health', (req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
 app.get('/styles.css', (req, res) => res.sendFile(path.join(portfolioRoot, 'styles.css')));
 app.get('/script.js', (req, res) => res.sendFile(path.join(portfolioRoot, 'script.js')));
 app.get('/antigravity.js', (req, res) => res.sendFile(path.join(portfolioRoot, 'antigravity.js')));

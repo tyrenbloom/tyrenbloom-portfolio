@@ -25,38 +25,38 @@
   // Check for reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const showcaseProjects = [
-    {
-      slug: 'playtrace',
-      title: 'PLAYTRACE',
-      index: '01',
-      tagline: 'CONNECTED STEAM DATA',
-      tags: 'WEB DEVELOPMENT · CSS GRID · DESIGN SYSTEM',
-      cover: 'assets/deadlock-hero.jpg',
-      role: 'Designer & developer',
-      year: '2025',
-      stack: 'HTML · CSS · JavaScript',
-      description: 'A Steam player-stats dashboard with Overview, Library, Game Details, and Achievements pages, built with HTML, CSS, and Steam data.',
-      images: ['assets/deadlock-hero.jpg', 'assets/deadlock-hero.jpg'],
-      liveUrl: 'showcase/playtrace.html',
-      codeUrl: 'https://github.com/tyrenbloom/tyrenbloom-portfolio'
-    },
-    {
-      slug: 'ritual',
-      title: 'RITUAL',
-      index: '02',
-      tagline: 'A QUIET PLACE TO KEEP PROMISES',
-      tags: 'FULL-STACK · NODE.JS · SQLITE',
-      cover: 'assets/ritual-dashboard.png',
-      role: 'Product designer & developer',
-      year: '2026',
-      stack: 'HTML · CSS · JavaScript · LocalStorage',
-      description: 'A personal habit and study tracker for daily check-ins, streaks, calendar heatmaps, and weekly progress reviews.',
-      images: ['assets/ritual-dashboard.png'],
-      liveUrl: 'https://tyrenbloom-portfolio.onrender.com/ritual',
-      codeUrl: 'https://github.com/tyrenbloom/tyrenbloom-portfolio'
-    },
-  ];
+  let showcaseProjects = [];
+  let projectLoadPromise;
+
+  function loadShowcaseProjects() {
+    if (!projectLoadPromise) {
+      projectLoadPromise = fetch('/portfolio/src/data/projects.json', {
+        headers: { Accept: 'application/json' }
+      }).then((response) => {
+        if (!response.ok) {
+          throw new Error(`Project data request failed with status ${response.status}`);
+        }
+        return response.json();
+      }).then((data) => {
+        if (!data || !Array.isArray(data.projects) || data.projects.length === 0) {
+          throw new TypeError('Project data must contain a non-empty projects array');
+        }
+
+        return data.projects.map((project) => {
+          if (!project.slug || !project.title || !Array.isArray(project.images) || !Array.isArray(project.stack)) {
+            throw new TypeError('A project is missing its slug, title, image list, or technology stack');
+          }
+          return {
+            ...project,
+            cover: project.cover || project.images[0],
+            tags: project.tags || (project.categories || []).join(' · ').toUpperCase(),
+            stack: project.stack.join(' · ')
+          };
+        });
+      });
+    }
+    return projectLoadPromise;
+  }
 
   function escapeShowcaseText(value) {
     return String(value).replace(/[&<>"']/g, (character) => ({
@@ -67,35 +67,35 @@
   function renderShowcaseCard(project) {
     return `<article class="showcase-card showcase-card--${project.slug}">
       <div class="showcase-card__visual">
-        <img src="${project.cover}" alt="${escapeShowcaseText(project.title)} project cover" width="1920" height="780" loading="lazy" decoding="async">
-        <div class="showcase-card__overlay"><span>${project.title} / ${project.index}</span><strong>${project.tagline}</strong></div>
+        <img src="${escapeShowcaseText(project.cover)}" alt="${escapeShowcaseText(project.title)} project cover" width="1920" height="780" loading="lazy" decoding="async">
+        <div class="showcase-card__overlay"><span>${escapeShowcaseText(project.title)} / ${escapeShowcaseText(project.index)}</span><strong>${escapeShowcaseText(project.tagline)}</strong></div>
       </div>
       <div class="showcase-card__details">
-        <span class="showcase-card__kicker">${project.tags}</span>
-        <h3><a href="#project/${project.slug}">${project.title}</a></h3>
+        <span class="showcase-card__kicker">${escapeShowcaseText(project.tags)}</span>
+        <h3><a href="#project/${escapeShowcaseText(project.slug)}">${escapeShowcaseText(project.title)}</a></h3>
         <p class="showcase-card__subtitle">${escapeShowcaseText(project.description)}</p>
         <div class="showcase-card__stack">${project.stack.split(' · ').map((tag) => `<span>${escapeShowcaseText(tag)}</span>`).join('')}</div>
         <div class="showcase-card__links">
-          <a class="showcase-link" href="${project.liveUrl}"${project.liveUrl.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>Live <span aria-hidden="true">&rarr;</span></a>
-          <a class="showcase-link" href="${project.codeUrl}" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&rarr;</span></a>
+          <a class="showcase-link" href="${escapeShowcaseText(project.liveUrl)}"${project.liveUrl.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>Live <span aria-hidden="true">&rarr;</span></a>
+          <a class="showcase-link" href="${escapeShowcaseText(project.codeUrl)}" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </article>`;
   }
 
-  function renderProjectDetail(project) {
-    const position = showcaseProjects.findIndex((item) => item.slug === project.slug);
-    const next = showcaseProjects[(position + 1) % showcaseProjects.length];
+  function renderProjectDetail(project, projects) {
+    const position = projects.findIndex((item) => item.slug === project.slug);
+    const next = projects[(position + 1) % projects.length];
     return `<article class="project-detail__content">
       <a class="project-detail__back" href="#showcase">&larr; Back to projects</a>
-      <div class="project-detail__hero"><img src="${project.cover}" alt="${escapeShowcaseText(project.title)} project cover"></div>
-      <p class="showcase-card__kicker">${project.tags}</p>
-      <h1>${project.title}</h1>
-      <div class="project-detail__meta"><span><b>ROLE</b>${project.role}</span><span><b>YEAR</b>${project.year}</span><span><b>STACK</b>${project.stack}</span></div>
+      <div class="project-detail__hero"><img src="${escapeShowcaseText(project.cover)}" alt="${escapeShowcaseText(project.title)} project cover"></div>
+      <p class="showcase-card__kicker">${escapeShowcaseText(project.tags)}</p>
+      <h1>${escapeShowcaseText(project.title)}</h1>
+      <div class="project-detail__meta"><span><b>ROLE</b>${escapeShowcaseText(project.role)}</span><span><b>YEAR</b>${escapeShowcaseText(project.year)}</span><span><b>STACK</b>${escapeShowcaseText(project.stack)}</span></div>
       <p class="project-detail__description">${escapeShowcaseText(project.description)}</p>
-      <div class="project-detail__actions"><a class="button button-primary" href="${project.liveUrl}"${project.liveUrl.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>Live site <span>&rarr;</span></a><a class="button button-secondary" href="${project.codeUrl}" target="_blank" rel="noopener noreferrer">Code <span>&rarr;</span></a></div>
-      <div class="project-detail__gallery">${project.images.map((image, index) => `<img src="${image}" alt="${escapeShowcaseText(project.title)} screenshot ${index + 1}" loading="lazy">`).join('')}</div>
-      <nav class="project-detail__nav" aria-label="Project navigation"><a href="#showcase">&larr; Back to projects</a><a href="#project/${next.slug}">Next project: ${next.title} &rarr;</a></nav>
+      <div class="project-detail__actions"><a class="button button-primary" href="${escapeShowcaseText(project.liveUrl)}"${project.liveUrl.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>Live site <span aria-hidden="true">&rarr;</span></a><a class="button button-secondary" href="${escapeShowcaseText(project.codeUrl)}" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="project-detail__gallery">${project.images.map((image, index) => `<img src="${escapeShowcaseText(image)}" alt="${escapeShowcaseText(project.title)} screenshot ${index + 1}" loading="lazy">`).join('')}</div>
+      <nav class="project-detail__nav" aria-label="Project navigation"><a href="#showcase">&larr; Back to projects</a><a href="#project/${escapeShowcaseText(next.slug)}">Next project: ${escapeShowcaseText(next.title)} &rarr;</a></nav>
     </article>`;
   }
 
@@ -105,35 +105,44 @@
     const showcase = document.getElementById('showcase');
     if (!grid || !detail || !showcase) return;
 
-    document.querySelectorAll('#main > section').forEach((section) => { section.hidden = false; });
-    detail.hidden = true;
-    detail.innerHTML = '';
+    grid.setAttribute('aria-busy', 'true');
+    loadShowcaseProjects().then((projects) => {
+      showcaseProjects = projects;
+      document.querySelectorAll('#main > section').forEach((section) => { section.hidden = false; });
+      detail.hidden = true;
+      detail.innerHTML = '';
 
-    const projectSlug = window.location.hash.match(/^#project\/([^/]+)\/?$/)?.[1];
-    const project = showcaseProjects.find((item) => item.slug === projectSlug);
-    if (project) {
-      document.querySelectorAll('#main > section').forEach((section) => { section.hidden = true; });
-      detail.hidden = false;
-      detail.innerHTML = renderProjectDetail(project);
-      document.title = `${project.title} — Tyrone Schofield`;
-      return;
-    }
-
-    grid.innerHTML = showcaseProjects.map(renderShowcaseCard).join('');
-    const cards = grid.querySelectorAll('.showcase-card');
-    if (prefersReducedMotion) {
-      cards.forEach((card) => card.classList.add('is-revealed'));
-      return;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
+      const projectSlug = window.location.hash.match(/^#project\/([^/]+)\/?$/)?.[1];
+      const project = showcaseProjects.find((item) => item.slug === projectSlug);
+      if (project) {
+        document.querySelectorAll('#main > section').forEach((section) => { section.hidden = true; });
+        detail.hidden = false;
+        detail.innerHTML = renderProjectDetail(project, showcaseProjects);
+        document.title = `${project.title} — Tyrone Schofield`;
+      } else {
+        grid.innerHTML = showcaseProjects.map(renderShowcaseCard).join('');
+        document.title = 'Tyrone Schofield | Developer Portfolio';
+        const cards = grid.querySelectorAll('.showcase-card');
+        if (prefersReducedMotion) {
+          cards.forEach((card) => card.classList.add('is-revealed'));
+        } else {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          cards.forEach((card) => observer.observe(card));
         }
-      });
-    }, { threshold: 0.1 });
-    cards.forEach((card) => observer.observe(card));
+      }
+      grid.setAttribute('aria-busy', 'false');
+    }).catch((error) => {
+      console.error('Unable to load portfolio project data:', error);
+      grid.setAttribute('aria-busy', 'false');
+      grid.innerHTML = '<p class="showcase-error" role="status">Projects could not be loaded. Please refresh the page to try again.</p>';
+    });
   }
 
   function initNativeHeroTextReveal() {
@@ -478,7 +487,7 @@
               link.classList.add('active');
 
               // Add magnetic effect when active
-              gsap.to(link, { x: 0, duration: 0.5 });
+              if (window.gsap) window.gsap.to(link, { x: 0, duration: 0.5 });
             }
           });
         }
@@ -573,8 +582,10 @@
   // DYNAMIC FOOTER YEAR
   // ============================================
   function initFooterYear() {
-    const el = document.getElementById('footer-year');
-    if (el) el.textContent = new Date().getFullYear();
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll('#footer-year, #current-year').forEach((el) => {
+      el.textContent = year;
+    });
   }
 
   // ============================================
@@ -722,15 +733,18 @@
       initMagneticNav();
     };
 
-    if ('requestIdleCallback' in window) {
+    if (window.App) {
+      window.App.animations.runWhenIdle(startNonCriticalAnimations, { timeout: 1200 });
+    } else if ('requestIdleCallback' in window) {
       window.requestIdleCallback(startNonCriticalAnimations, { timeout: 1200 });
     } else {
       window.setTimeout(startNonCriticalAnimations, 800);
     }
   }
 
-  // Initialize when DOM is ready
-  if (document.readyState === 'loading') {
+  if (window.App) {
+    window.App.features.register('portfolio', init);
+  } else if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
