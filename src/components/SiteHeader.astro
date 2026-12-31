@@ -1,4 +1,6 @@
 ---
+import { sitePath } from '../utils/site-path';
+
 const links = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
@@ -7,11 +9,10 @@ const links = [
   { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' }
 ];
-const basePath = Astro.url.pathname === '/' ? '' : '/';
 ---
 
 <header class="site-header">
-  <a class="wordmark" href="/" aria-label="Tyrone Schofield home">TS<span>.</span></a>
+  <a class="wordmark" href={sitePath('')} aria-label="Tyrone Schofield home">TS<span>.</span></a>
   <button
     class="menu-toggle"
     type="button"
@@ -23,7 +24,7 @@ const basePath = Astro.url.pathname === '/' ? '' : '/';
     <span></span><span></span>
   </button>
   <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-site-nav>
-    {links.map((link) => <a class="nav-link" href={`${basePath}${link.href}`}>{link.label}</a>)}
+    {links.map((link) => <a class="nav-link" href={sitePath(link.href)}>{link.label}</a>)}
   </nav>
   <div class="header-socials">
     <a

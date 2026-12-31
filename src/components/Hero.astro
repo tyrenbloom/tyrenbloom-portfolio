@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../utils/site-path';
 ---
 
 <section class="hero page-width" id="top" aria-labelledby="hero-title">
@@ -10,7 +11,7 @@
     </p>
     <div class="hero-actions">
       <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-      <a class="button button-secondary" href="/resume.pdf" download="Tyrone-Schofield-Resume.pdf">Download Resume</a>
+      <a class="button button-secondary" href={sitePath('/resume.pdf')} download="Tyrone-Schofield-Resume.pdf">Download Resume</a>
     </div>
     <p class="hero-footnote">Currently looking for a <strong>Junior Developer internship</strong></p>
   </div>

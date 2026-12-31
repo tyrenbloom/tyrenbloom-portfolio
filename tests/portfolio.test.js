@@ -29,4 +29,6 @@ test('portfolio exposes project data and static project routes', () => {
   assert.equal(projectData.projects[0].liveUrl, '/showcase/playtrace.html');
   assert.ok(fs.existsSync(path.join(root, 'src', 'pages', 'projects', '[slug].astro')));
   assert.ok(fs.existsSync(path.join(root, 'src', 'components', 'ProjectCard.astro')));
+  assert.ok(fs.existsSync(path.join(root, 'site-public', 'showcase', 'playtrace.html')));
+  assert.ok(fs.existsSync(path.join(root, 'site-public', 'css', 'styles.css')));
 });

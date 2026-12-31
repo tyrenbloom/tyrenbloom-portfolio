@@ -1,4 +1,6 @@
 ---
+import { sitePath } from '../utils/site-path';
+
 interface Project {
   slug: string;
   title: string;
@@ -18,14 +20,16 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const detailUrl = `/projects/${project.slug}/`;
+const detailUrl = sitePath(`/projects/${project.slug}/`);
 const externalLive = project.liveUrl.startsWith('http');
+const liveUrl = externalLive ? project.liveUrl : sitePath(project.liveUrl);
+const coverUrl = sitePath(project.cover);
 ---
 
 <article class="project-card" data-reveal>
   <a class="project-card__image-link" href={detailUrl} aria-label={`View ${project.title} project details`}>
     <div class="project-card__image">
-      <img src={project.cover} alt={`${project.title} project preview`} loading="lazy" />
+      <img src={coverUrl} alt={`${project.title} project preview`} loading="lazy" />
       <span class="project-card__number">{project.index} / PROJECT</span>
       <span class="project-card__image-cta" aria-hidden="true">View case study ↗</span>
     </div>
@@ -44,7 +48,7 @@ const externalLive = project.liveUrl.startsWith('http');
       <a class="text-link" href={detailUrl}>Case study <span aria-hidden="true">↗</span></a>
       <a
         class="text-link"
-        href={project.liveUrl}
+        href={liveUrl}
         target={externalLive ? '_blank' : undefined}
         rel={externalLive ? 'noopener noreferrer' : undefined}
       >Live project <span aria-hidden="true">↗</span></a>

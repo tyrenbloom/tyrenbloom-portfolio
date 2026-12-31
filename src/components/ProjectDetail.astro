@@ -1,4 +1,6 @@
 ---
+import { sitePath } from '../utils/site-path';
+
 interface Project {
   slug: string;
   title: string;
@@ -19,10 +21,11 @@ interface Props {
 
 const { project } = Astro.props;
 const externalLive = project.liveUrl.startsWith('http');
+const liveUrl = externalLive ? project.liveUrl : sitePath(project.liveUrl);
 ---
 
 <article class="project-detail page-width">
-  <a class="back-link" href="/#projects">← All projects</a>
+  <a class="back-link" href={sitePath('#projects')}>← All projects</a>
   <header class="project-detail__header">
     <p class="eyebrow">{project.tagline}</p>
     <h1>{project.title}</h1>
@@ -30,7 +33,7 @@ const externalLive = project.liveUrl.startsWith('http');
     <div class="project-detail__actions">
       <a
         class="button button-primary"
-        href={project.liveUrl}
+        href={liveUrl}
         target={externalLive ? '_blank' : undefined}
         rel={externalLive ? 'noopener noreferrer' : undefined}
       >Visit project <span aria-hidden="true">↗</span></a>
@@ -41,7 +44,7 @@ const externalLive = project.liveUrl.startsWith('http');
   </header>
 
   <figure class="project-detail__cover">
-    <img src={project.cover} alt={`${project.title} interface preview`} fetchpriority="high" />
+    <img src={sitePath(project.cover)} alt={`${project.title} interface preview`} fetchpriority="high" />
   </figure>
 
   <dl class="project-meta">
@@ -53,7 +56,7 @@ const externalLive = project.liveUrl.startsWith('http');
   <section class="project-gallery" aria-label={`${project.title} screenshots`}>
     {project.images.map((image, index) => (
       <figure>
-        <img src={image} alt={`${project.title} screenshot ${index + 1}`} loading="lazy" />
+        <img src={sitePath(image)} alt={`${project.title} screenshot ${index + 1}`} loading="lazy" />
       </figure>
     ))}
   </section>

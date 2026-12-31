@@ -14,6 +14,8 @@ npm run dev
 
 Open [http://localhost:4321](http://localhost:4321). Build and preview the static site with `npm run build` and `npm run preview`.
 
+GitHub Pages is built and deployed by `.github/workflows/deploy-pages.yml`. In repository **Settings → Pages**, set the deployment source to **GitHub Actions**. The workflow supplies GitHub Pages' base path during the build so asset and navigation links work from the repository subpath; Vercel continues to build at `/`.
+
 ## Ritual
 
 Ritual is a personal habit and study tracker for turning repeatable practice into a visible record. It has a quiet, editorial dashboard for daily check-ins, streaks, a 12-month heatmap, and weekly review stats.

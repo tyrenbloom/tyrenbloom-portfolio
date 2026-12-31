@@ -1,5 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
+import { sitePath } from '../utils/site-path';
 ---
 
 <section class="content-section page-width resume-section" id="resume" aria-labelledby="resume-title" data-reveal>
@@ -9,7 +10,7 @@ import SectionHeading from './SectionHeading.astro';
       <p class="eyebrow">Education · Projects · Skills</p>
       <h3>A Computer Science student building toward full-stack development.</h3>
       <p>I build practical web experiences and apply what I learn through responsive interfaces and data-backed applications.</p>
-      <a class="button button-primary" href="/resume.pdf" download="Tyrone-Schofield-Resume.pdf">
+      <a class="button button-primary" href={sitePath('/resume.pdf')} download="Tyrone-Schofield-Resume.pdf">
         Download Resume <span aria-hidden="true">↓</span>
       </a>
     </div>
