@@ -45,7 +45,27 @@
   "certifications": [
     {
       "name": "Java Fundamentals Training",
-      "issuer": "Completed June 2024"
+      "issuer": "Oracle Academy",
+      "date": "June 19, 2024",
+      "document": "/certificates/java-fundamentals-2024.pdf"
+    },
+    {
+      "name": "Letter of Completion",
+      "issuer": "Wadhwani Foundation · Ignite Full - Philippines",
+      "date": "December 1, 2026",
+      "document": "/certificates/ignite-full-letter-of-completion-2026.pdf"
+    },
+    {
+      "name": "Silver Certificate",
+      "issuer": "Wadhwani Foundation · Ignite Full - Philippines",
+      "date": "December 1, 2026",
+      "document": "/certificates/ignite-full-silver-certificate-2026.pdf"
+    },
+    {
+      "name": "Gold Certificate",
+      "issuer": "Wadhwani Foundation · Ignite Full - Philippines",
+      "date": "December 11, 2026",
+      "document": "/certificates/ignite-full-gold-certificate-2026.pdf"
     }
   ]
 }

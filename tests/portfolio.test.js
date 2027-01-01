@@ -32,3 +32,20 @@ test('portfolio exposes project data and static project routes', () => {
   assert.ok(fs.existsSync(path.join(root, 'site-public', 'showcase', 'playtrace.html')));
   assert.ok(fs.existsSync(path.join(root, 'site-public', 'css', 'styles.css')));
 });
+
+test('certification entries reference published certificate PDFs', () => {
+  const projectData = JSON.parse(
+    fs.readFileSync(path.join(root, 'src', 'data', 'projects.json'), 'utf8')
+  );
+
+  assert.equal(projectData.certifications.length, 4);
+  for (const certification of projectData.certifications) {
+    assert.match(certification.document, /^\/certificates\/.+\.pdf$/);
+    assert.ok(
+      fs.existsSync(
+        path.join(root, 'site-public', certification.document.replace(/^\/+/, ''))
+      ),
+      `Missing published certificate: ${certification.document}`
+    );
+  }
+});

@@ -1,9 +1,10 @@
 ---
 import SectionHeading from './SectionHeading.astro';
+import { sitePath } from '../utils/site-path';
 
 interface Props {
   education: Array<{ institution: string; degree: string; period: string }>;
-  certifications: Array<{ name: string; issuer: string }>;
+  certifications: Array<{ name: string; issuer: string; date: string; document: string }>;
 }
 
 const { education, certifications } = Astro.props;
@@ -26,14 +27,56 @@ const { education, certifications } = Astro.props;
     </div>
     <div>
       <h3 class="eyebrow-heading">Certification</h3>
-      {certifications.map((item) => (
-        <article class="credential">
-          <span class="credential__period">{item.issuer.replace('Completed ', '')}</span>
-          <div>
-            <h4>{item.name}</h4>
-            <p>{item.issuer}</p>
-          </div>
-        </article>
+      {certifications.map((item, index) => (
+        <>
+          <article class="credential">
+            <span class="credential__period">{item.date}</span>
+            <div>
+              <h4>
+                <button
+                  class="credential__trigger"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls={`certification-details-${index}`}
+                  aria-label={`View details for ${item.name}`}
+                  data-certificate-trigger
+                >
+                  {item.name}
+                </button>
+              </h4>
+              <p>{item.issuer}</p>
+            </div>
+          </article>
+          <dialog
+            class="credential-dialog"
+            id={`certification-details-${index}`}
+            aria-labelledby={`certification-title-${index}`}
+          >
+            <div class="credential-dialog__content">
+              <button class="credential-dialog__close" type="button" data-dialog-close>Close</button>
+              <p class="eyebrow">Certification details</p>
+              <h2 id={`certification-title-${index}`}>{item.name}</h2>
+              <p class="credential-dialog__issuer">{item.issuer}</p>
+              <dl class="credential-dialog__facts">
+                <div>
+                  <dt>Completed</dt>
+                  <dd>{item.date}</dd>
+                </div>
+              </dl>
+              <iframe
+                class="credential-dialog__preview"
+                src={`${sitePath(item.document)}#view=Fit&toolbar=0&navpanes=0`}
+                title={`Certificate for ${item.name}`}
+                loading="lazy"
+              >
+                <a href={sitePath(item.document)} target="_blank" rel="noreferrer">Open certificate PDF</a>
+              </iframe>
+              <a class="credential-dialog__link" href={sitePath(item.document)} target="_blank" rel="noreferrer">
+                Open certificate PDF ↗
+              </a>
+            </div>
+          </dialog>
+        </>
       ))}
     </div>
   </div>

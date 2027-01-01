@@ -39,11 +39,27 @@ const {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"></div>
+    <button class="scroll-orbit" type="button" aria-label="Scroll progress" data-scroll-orbit disabled>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="scroll-orbit__track" cx="24" cy="24" r="20" />
+        <circle
+          class="scroll-orbit__progress"
+          cx="24"
+          cy="24"
+          r="20"
+          pathLength="100"
+          stroke-dasharray="100"
+          stroke-dashoffset="100"
+          transform="rotate(-90 24 24)"
+        />
+        <path class="scroll-orbit__arrow" d="M24 30V18m-5 5 5-5 5 5" />
+      </svg>
+    </button>
     <SiteHeader />
     <slot />
     <SiteFooter />
     <script>
-      import '../scripts/site.js';
+      import '../scripts/site.ts';
     </script>
   </body>
 </html>
